@@ -1,0 +1,144 @@
+<div class="asset-form-container">
+  <h2>Create New Railway Asset</h2>
+
+  <div class="success-message" *ngIf="submitSuccess">
+    ✅ Asset created successfully!
+  </div>
+
+  <form [formGroup]="assetForm" (ngSubmit)="onSubmit()" class="asset-form">
+
+    <!-- Asset Number -->
+    <div class="form-group">
+      <label for="assetNumber">Asset Number *</label>
+      <input
+        id="assetNumber"
+        type="text"
+        formControlName="assetNumber"
+        placeholder="SW-ZUR-001"
+        [class.error]="isFieldInvalid('assetNumber')"
+      >
+      <div class="error-message" *ngIf="isFieldInvalid('assetNumber')">
+        {{ getFieldError('assetNumber') }}
+      </div>
+    </div>
+
+    <!-- Asset Type -->
+    <div class="form-group">
+      <label for="assetType">Asset Type *</label>
+      <select
+        id="assetType"
+        formControlName="assetType"
+        [class.error]="isFieldInvalid('assetType')"
+      >
+        <option value="">Select asset type</option>
+        <option *ngFor="let type of assetTypes" [value]="type">
+          {{ type }}
+        </option>
+      </select>
+      <div class="error-message" *ngIf="isFieldInvalid('assetType')">
+        {{ getFieldError('assetType') }}
+      </div>
+    </div>
+
+    <!-- Location -->
+    <div class="form-group">
+      <label for="location">Location *</label>
+      <input
+        id="location"
+        type="text"
+        formControlName="location"
+        placeholder="Zurich HB Platform 1"
+        [class.error]="isFieldInvalid('location')"
+      >
+      <div class="error-message" *ngIf="isFieldInvalid('location')">
+        {{ getFieldError('location') }}
+      </div>
+    </div>
+
+    <!-- Status -->
+    <div class="form-group">
+      <label for="status">Status *</label>
+      <select
+        id="status"
+        formControlName="status"
+        [class.error]="isFieldInvalid('status')"
+      >
+        <option *ngFor="let status of assetStatuses" [value]="status">
+          {{ status.replace('_', ' ') }}
+        </option>
+      </select>
+      <div class="error-message" *ngIf="isFieldInvalid('status')">
+        {{ getFieldError('status') }}
+      </div>
+    </div>
+
+    <!-- Last Maintenance Date -->
+    <div class="form-group">
+      <label for="lastMaintenanceDate">Last Maintenance Date *</label>
+      <input
+        id="lastMaintenanceDate"
+        type="date"
+        formControlName="lastMaintenanceDate"
+        [class.error]="isFieldInvalid('lastMaintenanceDate')"
+      >
+      <div class="error-message" *ngIf="isFieldInvalid('lastMaintenanceDate')">
+        {{ getFieldError('lastMaintenanceDate') }}
+      </div>
+    </div>
+
+    <!-- Description -->
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea
+        id="description"
+        formControlName="description"
+        placeholder="Additional details about the asset..."
+        rows="3"
+        [class.error]="isFieldInvalid('description')"
+      ></textarea>
+      <div class="error-message" *ngIf="isFieldInvalid('description')">
+        {{ getFieldError('description') }}
+      </div>
+    </div>
+
+    <!-- Submit Button -->
+    <div class="form-actions">
+      <button
+        type="submit"
+        [disabled]="isSubmitting || assetForm.invalid"
+        class="submit-btn"
+      >
+        {{ isSubmitting ? 'Creating...' : 'Create Asset' }}
+      </button>
+
+      <button
+        type="button"
+        (click)="assetForm.reset()"
+        class="reset-btn"
+      >
+        Reset Form
+      </button>
+    </div>
+
+    <!-- Form Debug (remove in production) -->
+    <div class="debug-info" *ngIf="true">
+      <strong>Form Status:</strong> {{ assetForm.status }}<br>
+      <strong>Form Value:</strong> {{ assetForm.value | json }}
+    </div>
+  </form>
+</div>
+<!-- Documentation Section -->
+<div class="documentation">
+  <h3>Angular Reactive Forms Demo</h3>
+  <p>This form demonstrates enterprise Angular patterns:</p>
+  <ul>
+    <li><strong>Reactive Forms:</strong> FormBuilder with validation</li>
+    <li><strong>Custom Validators:</strong> Pattern matching, date validation</li>
+    <li><strong>HTTP Integration:</strong> REST API communication</li>
+    <li><strong>RxJS Observables:</strong> Reactive data handling</li>
+    <li><strong>Error Handling:</strong> Field-level validation messages</li>
+    <li><strong>State Management:</strong> Form submission states</li>
+  </ul>
+  <p><strong>API Endpoint:</strong> POST /api/v1/assets</p>
+  <p><strong>Backend:</strong> Spring Boot with validation and JPA</p>
+</div>

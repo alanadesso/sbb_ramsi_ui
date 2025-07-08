@@ -1,12 +1,23 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZoneChangeDetection } from '@angular/core';
-import { provideRouter } from '@angular/router';
+/**
+ * Application configuration for the Angular standalone application.
+ * Defines global providers and services available throughout the application.
+ * 
+ * @fileoverview Main application configuration and dependency injection setup
+ */
 
-import { routes } from './app.routes';
+import { ApplicationConfig } from '@angular/core';
+import { provideHttpClient } from '@angular/common/http';
 
+/**
+ * Global application configuration object.
+ * Configures dependency injection providers for the entire application.
+ * 
+ * @constant {ApplicationConfig} appConfig
+ * @property {Provider[]} providers - Array of dependency injection providers
+ */
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideBrowserGlobalErrorListeners(),
-    provideZoneChangeDetection({ eventCoalescing: true }),
-    provideRouter(routes)
+    /** Provides HTTP client functionality for API requests */
+    provideHttpClient()
   ]
 };
